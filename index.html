@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aventura Matemática ✨</title>
+<style>
+:root {
+  --pink: #F48FB1;
+  --pink-light: #FCE4EC;
+  --pink-dark: #C2185B;
+  --lilac: #CE93D8;
+  --lilac-light: #F3E5F5;
+  --lilac-dark: #7B1FA2;
+  --sky: #81D4FA;
+  --sky-light: #E1F5FE;
+  --sky-dark: #0277BD;
+  --yellow: #FFF176;
+  --yellow-light: #FFFDE7;
+  --yellow-dark: #F57F17;
+  --mint: #A5D6A7;
+  --mint-light: #E8F5E9;
+  --white: #FFFFFF;
+  --gray-100: #F5F5F5;
+  --gray-200: #EEEEEE;
+  --gray-400: #BDBDBD;
+  --gray-600: #757575;
+  --gray-800: #424242;
+  --text-dark: #3D2B5A;
+  --text-mid: #6A4C8A;
+  --shadow: 0 4px 20px rgba(156, 39, 176, 0.12);
+  --shadow-hover: 0 8px 30px rgba(156, 39, 176, 0.2);
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', 'Comic Sans MS', Nunito, sans-serif;
+  background: linear-gradient(135deg, #FCE4EC 0%, #F3E5F5 35%, #E1F5FE 70%, #FFFDE7 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+}
+
+.dark body {
+  background: linear-gradient(135deg, #1a0a2e 0%, #2d1b45 35%, #0a1a2e 70%, #1a1a0a 100%);
+  color: #f0e6ff;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(135deg, #CE93D8, #F48FB1, #81D4FA);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-logo .mascot {
+  font-size: 36px;
+  animation: flutter 2s ease-in-out infinite;
+}
+
+@keyframes flutter {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-6px) rotate(5deg); }
+}
+
+.header-logo h1 {
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  letter-spacing: -0.5px;
+}
+
+.header-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  color: white;
+}
+
+.btn-icon:hover { background: rgba(255,255,255,0.5); transform: scale(1.1); }
+
+/* ===== NAV TABS ===== */
+.nav-tabs {
+  display: flex;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-tabs::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  flex: 1;
+  min-width: 100px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-600);
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.nav-tab.active {
+  color: var(--lilac-dark);
+  border-bottom-color: var(--lilac);
+  background: var(--lilac-light);
+}
+
+.nav-tab:hover { background: var(--gray-100); }
+
+/* ===== MAIN CONTENT ===== */
+.main { padding: 20px; max-width: 900px; margin: 0 auto; }
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ===== CARDS ===== */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* ===== STATS BAR ===== */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat-item {
+  background: white;
+  border-radius: var(--radius-sm);
+  padding: 12px 8px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.stat-emoji { font-size: 20px; display: block; }
+.stat-value { font-size: 22px; font-weight: 800; display: block; color: var(--text-dark); }
+.stat-label { font-size: 11px; color: var(--gray-600); }
+
+/* ===== TIMER ===== */
+.timer-ring {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  margin: 0 auto 16px;
+}
+
+.timer-ring svg { transform: rotate(-90deg); }
+
+.timer-ring .bg { fill: none; stroke: #f0e0ff; stroke-width: 6; }
+.timer-ring .prog { fill: none; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 1s linear, stroke 0.5s; }
+
+.timer-number {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+/* ===== EXERCISE AREA ===== */
+.exercise-card {
+  background: linear-gradient(135deg, var(--lilac-light), var(--sky-light));
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.exercise-card::before {
+  content: '';
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 100px; height: 100px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+}
+
+.operation-display {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--text-dark);
+  letter-spacing: -1px;
+  margin: 12px 0;
+}
+
+.operation-vertical {
+  font-family: 'Courier New', monospace;
+  font-size: 32px;
+  font-weight: 800;
+  text-align: right;
+  display: inline-block;
+  border-top: 3px solid var(--text-dark);
+  padding-top: 8px;
+  margin: 10px 0;
+  min-width: 120px;
+}
+
+.operation-label {
+  font-size: 14px;
+  color: var(--text-mid);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== ANSWER INPUT ===== */
+.answer-area {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.answer-input {
+  width: 120px;
+  height: 56px;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  border: 3px solid var(--lilac);
+  border-radius: var(--radius-sm);
+  outline: none;
+  color: var(--text-dark);
+  transition: all 0.2s;
+  background: white;
+}
+
+.answer-input:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 4px rgba(244, 143, 177, 0.25);
+  transform: scale(1.05);
+}
+
+.btn-check {
+  height: 56px;
+  padding: 0 24px;
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--lilac), var(--pink));
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(206, 147, 216, 0.4);
+}
+
+.btn-check:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.btn-check:active { transform: translateY(0); }
+
+/* ===== FEEDBACK ===== */
+.feedback {
+  min-height: 40px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  margin-top: 12px;
+  transition: all 0.3s;
+}
+
+.feedback.correct {
+  background: var(--mint-light);
+  color: #2E7D32;
+  animation: bounceIn 0.4s;
+}
+
+.feedback.wrong {
+  background: #FFEBEE;
+  color: #C62828;
+  animation: shake 0.4s;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-area {
+  margin-bottom: 16px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-mid);
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  height: 14px;
+  background: var(--lilac-light);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--lilac), var(--pink));
+  border-radius: 999px;
+  transition: width 0.5s ease;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '⭐';
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  font-size: 18px;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.2));
+}
+
+/* ===== STREAK ===== */
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #FFD54F, #FF8F00);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(255, 143, 0, 0.3);
+}
+
+/* ===== MASCOT MESSAGE ===== */
+.mascot-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: linear-gradient(135deg, #fff9c4, #fff3e0);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-left: 4px solid #FFD54F;
+}
+
+.mascot-avatar {
+  font-size: 36px;
+  flex-shrink: 0;
+  animation: flutter 2s ease-in-out infinite;
+}
+
+.mascot-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5D4037;
+  line-height: 1.5;
+}
+
+/* ===== DIFFICULTY BUTTONS ===== */
+.diff-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.diff-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.diff-btn.easy { background: var(--mint-light); color: #1B5E20; border-color: var(--mint); }
+.diff-btn.medium { background: var(--yellow-light); color: #E65100; border-color: var(--yellow); }
+.diff-btn.hard { background: #FFEBEE; color: #B71C1C; border-color: #EF9A9A; }
+.diff-btn.active { transform: scale(1.08); box-shadow: 0 3px 12px rgba(0,0,0,0.15); }
+.diff-btn.easy.active { background: var(--mint); }
+.diff-btn.medium.active { background: #FFE082; }
+.diff-btn.hard.active { background: #EF9A9A; }
+
+/* ===== MODE BUTTONS ===== */
+.mode-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mode-btn {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.mode-btn.mult { background: var(--pink-light); color: var(--pink-dark); border-color: var(--pink); }
+.mode-btn.div { background: var(--sky-light); color: var(--sky-dark); border-color: var(--sky); }
+.mode-btn.active { transform: scale(1.03); box-shadow: var(--shadow); }
+.mode-btn.mult.active { background: var(--pink); color: white; }
+.mode-btn.div.active { background: var(--sky); color: var(--sky-dark); }
+
+/* ===== TABLE SELECTOR ===== */
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.table-btn {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--lilac);
+  background: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-dark);
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.table-btn:hover { background: var(--lilac-light); transform: scale(1.05); }
+
+.table-btn.selected {
+  background: linear-gradient(135deg, var(--lilac), var(--pink));
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 15px rgba(206,147,216,0.4);
+}
+
+.table-btn .mastery-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.table-btn.selected .mastery-dot { opacity: 1; }
+
+/* ===== CIFRAS CONFIG ===== */
+.cifras-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.cifra-btn {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--lilac-light);
+  background: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-dark);
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.cifra-btn:hover { border-color: var(--lilac); background: var(--lilac-light); }
+.cifra-btn.selected { border-color: var(--lilac); background: var(--lilac-light); box-shadow: var(--shadow); }
+.cifra-btn .example { font-size: 11px; color: var(--gray-600); margin-top: 3px; }
+
+/* ===== POINTS / STARS ===== */
+.stars-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--yellow-dark);
+}
+
+/* ===== BADGES ===== */
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.badge-item {
+  text-align: center;
+  padding: 16px 10px;
+  border-radius: var(--radius-sm);
+  transition: all 0.3s;
+}
+
+.badge-item.earned {
+  background: linear-gradient(135deg, #FFF9C4, #FFF3E0);
+  box-shadow: 0 3px 15px rgba(255, 193, 7, 0.3);
+}
+
+.badge-item.locked {
+  background: var(--gray-100);
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+.badge-emoji { font-size: 40px; display: block; margin-bottom: 8px; }
+.badge-name { font-size: 12px; font-weight: 700; color: var(--text-dark); }
+.badge-desc { font-size: 11px; color: var(--gray-600); margin-top: 3px; }
+
+/* ===== STATS TABLE ===== */
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.stats-table th {
+  text-align: left;
+  padding: 8px 10px;
+  background: var(--lilac-light);
+  color: var(--lilac-dark);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stats-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.stats-table tr:last-child td { border-bottom: none; }
+.stats-table tr:hover td { background: var(--gray-100); }
+
+.mastery-bar-wrap {
+  background: var(--gray-200);
+  border-radius: 999px;
+  height: 8px;
+  width: 80px;
+  overflow: hidden;
+}
+
+.mastery-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--lilac), var(--pink));
+  transition: width 0.5s;
+}
+
+/* ===== CHALLENGE MODE ===== */
+.challenge-timer {
+  font-size: 60px;
+  font-weight: 900;
+  text-align: center;
+  color: var(--text-dark);
+  line-height: 1;
+  margin: 8px 0;
+}
+
+.challenge-timer.urgent { color: #D32F2F; animation: pulse 0.5s ease-in-out infinite; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ===== CONFETTI ===== */
+.confetti-container {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  animation: confettiFall 2s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===== FINAL SCREEN ===== */
+.final-screen {
+  text-align: center;
+  padding: 20px;
+}
+
+.final-grade {
+  font-size: 80px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--lilac), var(--pink), var(--yellow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin: 10px 0;
+}
+
+/* ===== STEP HELP ===== */
+.step-help {
+  background: var(--yellow-light);
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5D4037;
+  display: none;
+}
+
+.step-help.visible { display: block; }
+
+/* ===== DARK MODE ===== */
+body.dark-mode {
+  background: linear-gradient(135deg, #1a0a2e 0%, #2d1b45 35%, #0a1a2e 70%, #1a1a0a 100%);
+  color: #f0e6ff;
+}
+
+body.dark-mode .card,
+body.dark-mode .exercise-card { background: #2d1b45; border: 1px solid #4a3060; }
+body.dark-mode .answer-input { background: #1a0a2e; color: #f0e6ff; border-color: #CE93D8; }
+body.dark-mode .nav-tabs { background: #2d1b45; }
+body.dark-mode .nav-tab { color: #CE93D8; }
+body.dark-mode .nav-tab.active { background: #3d2555; }
+body.dark-mode .stat-item { background: #2d1b45; }
+body.dark-mode .table-btn { background: #2d1b45; color: #f0e6ff; }
+body.dark-mode .cifra-btn { background: #2d1b45; color: #f0e6ff; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .table-grid { grid-template-columns: repeat(4, 1fr); }
+  .operation-display { font-size: 32px; }
+  .badges-grid { grid-template-columns: repeat(2, 1fr); }
+  .header-logo h1 { font-size: 18px; }
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  display: inline-block;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, var(--lilac), var(--pink));
+  color: white;
+  border: none;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(206, 147, 216, 0.4);
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+.btn-secondary {
+  display: inline-block;
+  padding: 10px 22px;
+  background: white;
+  color: var(--text-mid);
+  border: 2px solid var(--lilac);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover { background: var(--lilac-light); }
+
+.section-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chip-pink { background: var(--pink-light); color: var(--pink-dark); }
+.chip-sky { background: var(--sky-light); color: var(--sky-dark); }
+.chip-mint { background: var(--mint-light); color: #2E7D32; }
+</style>
+</head>
+<body>
+
+<!-- CONFETTI CONTAINER -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo">
+    <span class="mascot">🦋</span>
+    <h1>Aventura Matemática</h1>
+  </div>
+  <div class="header-controls">
+    <div class="stars-display">⭐ <span id="totalStars">0</span></div>
+    <button class="btn-icon" onclick="toggleDark()" title="Modo oscuro">🌙</button>
+    <button class="btn-icon" onclick="toggleSound()" title="Sonido" id="soundBtn">🔊</button>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <div class="nav-tab active" onclick="showSection('practice', this)">🎯 Práctica</div>
+  <div class="nav-tab" onclick="showSection('tables', this)">📋 Mis Tablas</div>
+  <div class="nav-tab" onclick="showSection('configure', this)">⚙️ Configurar</div>
+  <div class="nav-tab" onclick="showSection('challenge', this)">⚡ Desafío</div>
+  <div class="nav-tab" onclick="showSection('badges', this)">🏅 Insignias</div>
+  <div class="nav-tab" onclick="showSection('stats', this)">📊 Estadísticas</div>
+</nav>
+
+<!-- ========= PRACTICE SECTION ========= -->
+<main class="main">
+<section id="practice" class="section active">
+
+  <!-- MASCOT MESSAGE -->
+  <div class="mascot-msg" id="mascotBox">
+    <span class="mascot-avatar">🦋</span>
+    <div>
+      <div class="mascot-text" id="mascotMsg">¡Hola! Soy Luna, tu mariposa mágica. ¡Empecemos a practicar juntas! Elige tu modo y nivel. ✨</div>
+    </div>
+  </div>
+
+  <!-- MODE SELECTOR -->
+  <div class="card">
+    <div class="section-title">🎮 Modo de juego</div>
+    <div class="mode-buttons">
+      <button class="mode-btn mult active" id="btnMult" onclick="setMode('mult')">✖️ Multiplicación</button>
+      <button class="mode-btn div" id="btnDiv" onclick="setMode('div')">➗ División</button>
+    </div>
+    <div class="diff-buttons">
+      <button class="diff-btn easy active" id="diffEasy" onclick="setDiff('easy')">🌱 Fácil</button>
+      <button class="diff-btn medium" id="diffMedium" onclick="setDiff('medium')">🌟 Medio</button>
+      <button class="diff-btn hard" id="diffHard" onclick="setDiff('hard')">🔥 Difícil</button>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-emoji">✅</span>
+      <span class="stat-value" id="correctCount">0</span>
+      <span class="stat-label">Correctas</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-emoji">❌</span>
+      <span class="stat-value" id="wrongCount">0</span>
+      <span class="stat-label">Incorrectas</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-emoji">📊</span>
+      <span class="stat-value" id="totalCount">0</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-emoji">🎯</span>
+      <span class="stat-value" id="accuracyPct">0%</span>
+      <span class="stat-label">Aciertos</span>
+    </div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-area card" style="padding: 16px;">
+    <div class="progress-label">
+      <span>Progreso del nivel</span>
+      <span id="progressText">0 / 10</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+      <span id="streakBadge" style="display:none" class="streak-badge">🔥 Racha: <span id="streakNum">0</span></span>
+      <span></span>
+      <span class="chip chip-pink" id="sessionChip">Sesión activa</span>
+    </div>
+  </div>
+
+  <!-- EXERCISE CARD -->
+  <div class="card exercise-card" id="exerciseCard">
+    <div class="timer-ring" id="timerRing">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <circle class="bg" cx="40" cy="40" r="34"/>
+        <circle class="prog" id="timerCircle" cx="40" cy="40" r="34"
+          stroke-dasharray="213.6"
+          stroke-dashoffset="0"
+          stroke="#CE93D8"/>
+      </svg>
+      <div class="timer-number" id="timerNum">25</div>
+    </div>
+
+    <div class="operation-label" id="opLabel">MULTIPLICACIÓN</div>
+
+    <div class="operation-display" id="opDisplay">? × ? = ?</div>
+
+    <div id="verticalDisplay" style="display:none; margin: 12px auto; text-align:center;">
+      <div class="operation-vertical" id="verticalOp"></div>
+    </div>
+
+    <div class="answer-area">
+      <input type="number" class="answer-input" id="answerInput"
+        placeholder="?" onkeydown="handleKey(event)" inputmode="numeric">
+      <button class="btn-check" onclick="checkAnswer()">✓ Verificar</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="step-help" id="stepHelp">
+      <span id="stepHelpText"></span>
+    </div>
+  </div>
+
+  <div style="text-align:center; gap: 10px; display: flex; justify-content: center;">
+    <button class="btn-primary" onclick="nextQuestion()">➡️ Siguiente</button>
+    <button class="btn-secondary" onclick="endSession()">🏁 Terminar sesión</button>
+  </div>
+
+</section>
+
+<!-- ========= MIS TABLAS SECTION ========= -->
+<section id="tables" class="section">
+  <div class="card">
+    <div class="section-title">📋 Mis Tablas</div>
+    <p style="font-size:13px; color:var(--gray-600); margin-bottom:12px;">Selecciona una tabla para practicarla en modo enfocado. El color muestra tu nivel de dominio.</p>
+
+    <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+      <div class="chip chip-mint">🟢 Dominada ≥80%</div>
+      <div class="chip chip-pink">🟡 Aprendiendo 50-79%</div>
+      <div class="chip" style="background:#FFEBEE; color:#C62828;">🔴 Necesita práctica &lt;50%</div>
+    </div>
+
+    <div class="table-grid" id="tableGrid"></div>
+
+    <div id="selectedTableInfo" style="margin-top:14px; display:none;" class="mascot-msg">
+      <span class="mascot-avatar">📚</span>
+      <div>
+        <div class="mascot-text" id="selectedTableText">Tabla seleccionada</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="tableDisplay" style="display:none;">
+    <div class="section-title" id="tableTitle">Tabla del 5</div>
+    <div id="tableContent" style="column-count:2; gap:12px;"></div>
+  </div>
+</section>
+
+<!-- ========= CONFIGURE SECTION ========= -->
+<section id="configure" class="section">
+  <div class="card">
+    <div class="section-title">⚙️ Configurar Operaciones</div>
+    <p style="font-size:13px; color:var(--gray-600); margin-bottom:12px;">¿Cuántas cifras quieres practicar?</p>
+    <div class="cifras-grid" id="cifrasGrid">
+      <button class="cifra-btn selected" data-cifra="1x1" onclick="setCifra(this, '1x1')">
+        1 cifra × 1 cifra
+        <div class="example">Ej: 7 × 8 = 56</div>
+      </button>
+      <button class="cifra-btn" data-cifra="2x1" onclick="setCifra(this, '2x1')">
+        2 cifras × 1 cifra
+        <div class="example">Ej: 15 × 6 = 90</div>
+      </button>
+      <button class="cifra-btn" data-cifra="2x2" onclick="setCifra(this, '2x2')">
+        2 cifras × 2 cifras
+        <div class="example">Ej: 23 × 14 = 322</div>
+      </button>
+      <button class="cifra-btn" data-cifra="3x1" onclick="setCifra(this, '3x1')">
+        3 cifras × 1 cifra
+        <div class="example">Ej: 156 × 4 = 624</div>
+      </button>
+      <button class="cifra-btn" data-cifra="3x2" onclick="setCifra(this, '3x2')">
+        3 cifras × 2 cifras
+        <div class="example">Ej: 156 × 23 = 3,588</div>
+      </button>
+      <button class="cifra-btn" data-cifra="3x3" onclick="setCifra(this, '3x3')">
+        3 cifras × 3 cifras
+        <div class="example">Ej: 156 × 234 = 36,504</div>
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">⏱️ Temporizador</div>
+    <label style="display:flex; align-items:center; gap:12px; cursor:pointer; margin-bottom:10px;">
+      <div style="position:relative; width:52px; height:28px; flex-shrink:0;">
+        <input type="checkbox" id="timerToggle" checked onchange="toggleTimer()" style="opacity:0; width:0; height:0; position:absolute;">
+        <div id="timerToggleTrack" onclick="document.getElementById('timerToggle').click()" style="position:absolute; inset:0; border-radius:999px; background:linear-gradient(135deg,var(--lilac),var(--pink)); cursor:pointer; transition:background 0.3s;">
+          <div id="timerToggleThumb" style="position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:white; box-shadow:0 2px 6px rgba(0,0,0,0.2); transition:transform 0.3s; transform:translateX(24px);"></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:700; font-size:14px;" id="timerToggleLabel">Temporizador activado ⏱️</div>
+        <div style="font-size:12px; color:var(--gray-600);">25 segundos por pregunta — se desactiva para practicar sin presión</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="card">
+    <div class="section-title">🎓 Modo Aprendizaje</div>
+    <label style="display:flex; align-items:center; gap:12px; cursor:pointer; margin-bottom:10px;">
+      <input type="checkbox" id="verticalMode" onchange="updateVertical()" style="width:20px; height:20px; cursor:pointer;">
+      <div>
+        <div style="font-weight:700; font-size:14px;">Formato vertical</div>
+        <div style="font-size:12px; color:var(--gray-600);">Muestra las operaciones como en la escuela</div>
+      </div>
+    </label>
+    <label style="display:flex; align-items:center; gap:12px; cursor:pointer;">
+      <input type="checkbox" id="stepHelperMode" style="width:20px; height:20px; cursor:pointer;">
+      <div>
+        <div style="font-weight:700; font-size:14px;">Ayudas visuales</div>
+        <div style="font-size:12px; color:var(--gray-600);">Explica paso a paso cuando fallas</div>
+      </div>
+    </label>
+  </div>
+
+  <div class="card">
+    <div class="section-title">📈 Mi nivel actual</div>
+    <div id="levelDisplay" style="display:flex; gap:12px; flex-wrap:wrap;">
+      <div class="chip chip-mint" id="levelChip">🌱 Principiante (1 cifra)</div>
+    </div>
+    <div style="margin-top:12px; font-size:13px; color:var(--gray-600);" id="adaptMsg">
+      El sistema se adapta automáticamente a tu progreso. ¡Sigue practicando!
+    </div>
+  </div>
+</section>
+
+<!-- ========= CHALLENGE SECTION ========= -->
+<section id="challenge" class="section">
+  <div class="card" style="text-align:center;" id="challengeStart">
+    <div style="font-size:64px; margin: 10px 0;">⚡</div>
+    <div class="section-title" style="justify-content:center;">Modo Desafío</div>
+    <p style="color:var(--gray-600); font-size:14px; margin:8px 0 20px;">¡Responde la mayor cantidad de ejercicios en 60 segundos!</p>
+    <div class="challenge-timer" id="challengeTimerDisplay">60</div>
+    <br>
+    <button class="btn-primary" onclick="startChallenge()" style="font-size:18px; padding: 14px 40px;">¡Empezar!</button>
+  </div>
+
+  <div class="card" style="display:none;" id="challengeActive">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div class="challenge-timer" id="challengeCountdown">60</div>
+      <div style="text-align:right;">
+        <div style="font-size:32px; font-weight:800; color:var(--lilac-dark);" id="challengeScore">0</div>
+        <div style="font-size:12px; color:var(--gray-600);">respuestas</div>
+      </div>
+    </div>
+    <div class="operation-display" id="challengeOp" style="font-size:36px;">5 × 7</div>
+    <div class="answer-area" style="margin-top:12px;">
+      <input type="number" class="answer-input" id="challengeInput" onkeydown="handleChallengeKey(event)" inputmode="numeric" autofocus>
+      <button class="btn-check" onclick="checkChallenge()">✓</button>
+    </div>
+    <div class="feedback" id="challengeFeedback"></div>
+  </div>
+
+  <div class="card" style="display:none; text-align:center;" id="challengeResult">
+    <div class="section-title" style="justify-content:center; font-size:22px;">¡Sesión terminada! 🎉</div>
+    <div class="final-grade" id="challengeFinalScore">0</div>
+    <p style="color:var(--gray-600);">respuestas correctas en 60 segundos</p>
+    <br>
+    <button class="btn-primary" onclick="resetChallenge()">🔄 Jugar de nuevo</button>
+  </div>
+</section>
+
+<!-- ========= BADGES SECTION ========= -->
+<section id="badges" class="section">
+  <div class="card">
+    <div class="section-title">🏅 Mis Insignias</div>
+    <div class="badges-grid" id="badgesGrid"></div>
+  </div>
+</section>
+
+<!-- ========= STATS SECTION ========= -->
+<section id="stats" class="section">
+  <div class="card" id="statsCard">
+    <div class="section-title">📊 Panel de Estadísticas</div>
+    <div class="stats-bar" style="margin-bottom:16px;">
+      <div class="stat-item">
+        <span class="stat-emoji">📝</span>
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-label">Operaciones</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-emoji">⭐</span>
+        <span class="stat-value" id="statStars">0</span>
+        <span class="stat-label">Estrellas</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-emoji">🏆</span>
+        <span class="stat-value" id="statBest">0%</span>
+        <span class="stat-label">Mejor racha</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-emoji">🎯</span>
+        <span class="stat-value" id="statGlobal">0%</span>
+        <span class="stat-label">Global</span>
+      </div>
+    </div>
+    <div class="section-title">Progreso por tabla</div>
+    <table class="stats-table" id="statsTableEl">
+      <thead>
+        <tr>
+          <th>Tabla</th>
+          <th>✅ Correctas</th>
+          <th>❌ Incorrectas</th>
+          <th>Dominio</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="statsBody"></tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<!-- FINAL SESSION MODAL -->
+<div id="finalModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:200; align-items:center; justify-content:center;">
+  <div class="card final-screen" style="max-width:420px; margin:20px; width:calc(100% - 40px);">
+    <div style="font-size:64px;">🎊</div>
+    <div class="section-title" style="justify-content:center; font-size:20px;">¡Sesión Completada!</div>
+    <div class="final-grade" id="finalPct">0%</div>
+    <p style="color:var(--gray-600); font-size:14px;" id="finalMsg">¡Buen trabajo!</p>
+    <div class="stats-bar" style="margin: 16px 0;">
+      <div class="stat-item"><span class="stat-emoji">✅</span><span class="stat-value" id="finalCorrect">0</span><span class="stat-label">Correctas</span></div>
+      <div class="stat-item"><span class="stat-emoji">❌</span><span class="stat-value" id="finalWrong">0</span><span class="stat-label">Incorrectas</span></div>
+      <div class="stat-item"><span class="stat-emoji">⭐</span><span class="stat-value" id="finalStars">0</span><span class="stat-label">Estrellas</span></div>
+      <div class="stat-item"><span class="stat-emoji">⏱️</span><span class="stat-value" id="finalTime">0s</span><span class="stat-label">Tiempo</span></div>
+    </div>
+    <div id="finalBadgesWon" style="margin-bottom:12px;"></div>
+    <div id="finalMascotMsg" class="mascot-msg" style="text-align:left;">
+      <span class="mascot-avatar">🦋</span>
+      <div class="mascot-text" id="finalMascotText">¡Eres increíble!</div>
+    </div>
+    <br>
+    <button class="btn-primary" onclick="closeFinal()">🔄 Nueva sesión</button>
+  </div>
+</div>
+
+<script>
+// ===================== STATE =====================
+const state = {
+  mode: 'mult',
+  difficulty: 'easy',
+  cifra: '1x1',
+  focusTable: null,
+  vertical: false,
+  stepHelper: false,
+  soundOn: true,
+  darkMode: false,
+
+  correct: 0, wrong: 0, total: 0,
+  streak: 0, maxStreak: 0,
+  stars: 0,
+  sessionStart: Date.now(),
+  sessionProgress: 0,
+  sessionGoal: 10,
+
+  currentQ: null,
+  timerInterval: null,
+  timerVal: 25,
+  challengeInterval: null,
+  challengeScore: 0,
+
+  tableStats: {},
+  operationHistory: [],
+  weakOps: {},
+  globalStats: { total: 0, correct: 0, stars: 0 }
+};
+
+// Badges definition
+const BADGES = [
+  { id: 'table2', emoji: '🌟', name: 'Experta en el 2', desc: '10 correctas en tabla del 2', check: s => (s.tableStats[2]?.correct || 0) >= 10 },
+  { id: 'table5', emoji: '🦋', name: 'Maestra del 5', desc: '10 correctas en tabla del 5', check: s => (s.tableStats[5]?.correct || 0) >= 10 },
+  { id: 'table10', emoji: '👑', name: 'Reina del 10', desc: '10 correctas en tabla del 10', check: s => (s.tableStats[10]?.correct || 0) >= 10 },
+  { id: 'divqueen', emoji: '➗', name: 'Reina División', desc: '20 divisiones correctas', check: s => (s.globalStats.divCorrect || 0) >= 20 },
+  { id: 'supermath', emoji: '🏆', name: 'Súper Matemática', desc: '100 respuestas correctas total', check: s => s.globalStats.correct >= 100 },
+  { id: 'streak5', emoji: '🔥', name: 'Racha de 5', desc: '5 respuestas seguidas correctas', check: s => s.maxStreak >= 5 },
+  { id: 'streak10', emoji: '⚡', name: 'Racha de 10', desc: '10 en fila', check: s => s.maxStreak >= 10 },
+  { id: 'speed', emoji: '⚡', name: 'Velocista', desc: 'Desafío: 20 en 60s', check: s => (s.globalStats.bestChallenge || 0) >= 20 },
+  { id: 'allTables', emoji: '🌈', name: 'Todas las Tablas', desc: 'Domina todas las tablas', check: s => {
+    for(let i=1;i<=12;i++) if(tableAccuracy(i) < 80) return false; return state.globalStats.total > 0;
+  }},
+];
+
+// ===================== INIT =====================
+function init() {
+  loadState();
+  renderTableGrid();
+  renderBadges();
+  updateStatsSection();
+  generateQuestion();
+  updateStatsBar();
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('aventura_state');
+    if (saved) {
+      const s = JSON.parse(saved);
+      state.tableStats = s.tableStats || {};
+      state.globalStats = s.globalStats || { total: 0, correct: 0, stars: 0 };
+      state.maxStreak = s.maxStreak || 0;
+      state.stars = s.stars || 0;
+      document.getElementById('totalStars').textContent = state.stars;
+    }
+  } catch(e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('aventura_state', JSON.stringify({
+      tableStats: state.tableStats,
+      globalStats: state.globalStats,
+      maxStreak: state.maxStreak,
+      stars: state.stars
+    }));
+  } catch(e) {}
+}
+
+// ===================== NAVIGATION =====================
+function showSection(id, tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+  if (id === 'stats') updateStatsSection();
+  if (id === 'badges') renderBadges();
+}
+
+// ===================== QUESTION GENERATION =====================
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+function getRangeForCifra(cifra) {
+  switch(cifra) {
+    case '1x1': return [[1,12],[1,12]];
+    case '2x1': return [[10,99],[2,9]];
+    case '2x2': return [[10,99],[10,99]];
+    case '3x1': return [[100,999],[2,9]];
+    case '3x2': return [[100,999],[10,99]];
+    case '3x3': return [[100,999],[100,999]];
+    default:    return [[1,12],[1,12]];
+  }
+}
+
+function getDiffRange() {
+  if (state.difficulty === 'easy') return '1x1';
+  if (state.difficulty === 'medium') return '2x1';
+  return '2x2';
+}
+
+function generateQuestion() {
+  clearInterval(state.timerInterval);
+
+  let a, b, question, answer, display;
+
+  // Smart repeat: prioritize weak operations
+  const weakKeys = Object.keys(state.weakOps).filter(k => state.weakOps[k] >= 2);
+  if (weakKeys.length > 0 && Math.random() < 0.4) {
+    const key = weakKeys[Math.floor(Math.random() * weakKeys.length)];
+    const parts = key.split('_');
+    if (parts.length === 3) {
+      a = parseInt(parts[1]); b = parseInt(parts[2]);
+    }
+  }
+
+  if (!a) {
+    const effectiveCifra = state.cifra;
+    const [rangeA, rangeB] = getRangeForCifra(effectiveCifra);
+
+    if (state.focusTable) {
+      a = state.focusTable;
+      b = randInt(1, 12);
+    } else {
+      // Prioritize weak tables
+      const weakTables = [];
+      for (let i = 1; i <= 12; i++) {
+        if (tableAccuracy(i) < 60 && (state.tableStats[i]?.total || 0) > 0) weakTables.push(i);
+      }
+      if (weakTables.length > 0 && Math.random() < 0.5 && effectiveCifra === '1x1') {
+        a = weakTables[Math.floor(Math.random() * weakTables.length)];
+        b = randInt(1, 12);
+      } else {
+        a = randInt(rangeA[0], rangeA[1]);
+        b = randInt(rangeB[0], rangeB[1]);
+      }
+    }
+  }
+
+  if (state.mode === 'mult') {
+    answer = a * b;
+    question = `${a} × ${b} = ?`;
+    display = `${a} × ${b} = ?`;
+  } else {
+    // Division: generate as a*b, ask a*b ÷ a
+    if (state.focusTable) {
+      b = randInt(1, 12);
+      const product = state.focusTable * b;
+      answer = b;
+      a = state.focusTable;
+      question = `${product} ÷ ${a} = ?`;
+      display = question;
+    } else {
+      const product = a * b;
+      answer = b;
+      question = `${product} ÷ ${a} = ?`;
+      display = question;
+    }
+  }
+
+  state.currentQ = { a, b, answer, question, display };
+
+  document.getElementById('opDisplay').textContent = display;
+  document.getElementById('opLabel').textContent = state.mode === 'mult' ? 'MULTIPLICACIÓN' : 'DIVISIÓN';
+
+  // Vertical display
+  if (state.vertical && state.mode === 'mult') {
+    document.getElementById('verticalDisplay').style.display = 'block';
+    document.getElementById('verticalOp').innerHTML = `${a}<br>× ${b}`;
+    document.getElementById('opDisplay').style.display = 'none';
+  } else {
+    document.getElementById('verticalDisplay').style.display = 'none';
+    document.getElementById('opDisplay').style.display = 'block';
+  }
+
+  document.getElementById('answerInput').value = '';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('stepHelp').classList.remove('visible');
+  document.getElementById('answerInput').focus();
+
+  startTimer();
+}
+
+// ===================== TIMER =====================
+function startTimer() {
+  const timerOn = document.getElementById('timerToggle') ? document.getElementById('timerToggle').checked : true;
+  const ring = document.getElementById('timerRing');
+  if (ring) ring.style.display = timerOn ? 'block' : 'none';
+  if (!timerOn) return;
+  state.timerVal = 25;
+  updateTimerDisplay();
+  state.timerInterval = setInterval(() => {
+    state.timerVal--;
+    updateTimerDisplay();
+    if (state.timerVal <= 0) {
+      clearInterval(state.timerInterval);
+      timeUp();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('timerNum');
+  const circle = document.getElementById('timerCircle');
+  const pct = state.timerVal / 25;
+  const circumference = 213.6;
+  const offset = circumference * (1 - pct);
+
+  el.textContent = state.timerVal;
+
+  let color = '#CE93D8';
+  if (state.timerVal <= 10) color = '#FFB74D';
+  if (state.timerVal <= 5) color = '#EF5350';
+
+  circle.style.strokeDashoffset = offset;
+  circle.style.stroke = color;
+}
+
+function timeUp() {
+  showFeedback(false, '⏰ ¡Se acabó el tiempo! La respuesta era ' + state.currentQ.answer);
+  recordResult(false);
+  showStepHelp();
+}
+
+// ===================== CHECK ANSWER =====================
+function checkAnswer() {
+  clearInterval(state.timerInterval);
+  const val = parseInt(document.getElementById('answerInput').value);
+  if (isNaN(val)) {
+    document.getElementById('answerInput').focus();
+    return;
+  }
+  const correct = val === state.currentQ.answer;
+  showFeedback(correct, correct ? '¡Correcto! 🎉' : `Incorrecto. La respuesta era ${state.currentQ.answer}`);
+  recordResult(correct);
+  if (correct) {
+    if (state.stepHelperMode) {} // no need to show help
+    launchConfetti();
+    setTimeout(() => nextQuestion(), 1200);
+  } else {
+    showStepHelp();
+  }
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter') checkAnswer();
+}
+
+function showFeedback(correct, msg) {
+  const fb = document.getElementById('feedback');
+  fb.textContent = msg;
+  fb.className = 'feedback ' + (correct ? 'correct' : 'wrong');
+}
+
+function showStepHelp() {
+  const helpEl = document.getElementById('stepHelp');
+  const helpText = document.getElementById('stepHelpText');
+  const { a, b, answer } = state.currentQ;
+
+  if (document.getElementById('stepHelperMode').checked && state.mode === 'mult') {
+    let hint = `💡 ${a} × ${b}: `;
+    if (a <= 12 && b <= 12) {
+      hint += `Piensa en ${a} grupos de ${b}. `;
+      hint += `${a} × ${b} = ${answer}`;
+    }
+    helpText.textContent = hint;
+    helpEl.classList.add('visible');
+  }
+}
+
+function recordResult(correct) {
+  state.total++;
+  state.globalStats.total++;
+  if (correct) {
+    state.correct++;
+    state.globalStats.correct++;
+    state.streak++;
+    if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+    // Stars
+    let bonus = state.streak >= 5 ? 3 : state.streak >= 3 ? 2 : 1;
+    state.stars += bonus;
+    state.globalStats.stars = (state.globalStats.stars || 0) + bonus;
+    document.getElementById('totalStars').textContent = state.stars;
+    // Track division
+    if (state.mode === 'div') state.globalStats.divCorrect = (state.globalStats.divCorrect || 0) + 1;
+  } else {
+    state.wrong++;
+    state.streak = 0;
+    // Track weak operations
+    const key = `${state.mode}_${state.currentQ.a}_${state.currentQ.b}`;
+    state.weakOps[key] = (state.weakOps[key] || 0) + 1;
+  }
+
+  // Update table stats
+  const t = state.focusTable || state.currentQ.a;
+  if (!state.tableStats[t]) state.tableStats[t] = { correct: 0, wrong: 0, total: 0 };
+  state.tableStats[t].total++;
+  if (correct) state.tableStats[t].correct++;
+  else state.tableStats[t].wrong++;
+
+  state.sessionProgress++;
+  if (state.sessionProgress >= state.sessionGoal) {
+    state.sessionProgress = state.sessionGoal;
+  }
+
+  updateStatsBar();
+  updateMascot(correct);
+  checkBadges();
+  saveState();
+  adaptDifficulty();
+}
+
+function updateStatsBar() {
+  document.getElementById('correctCount').textContent = state.correct;
+  document.getElementById('wrongCount').textContent = state.wrong;
+  document.getElementById('totalCount').textContent = state.total;
+  const pct = state.total > 0 ? Math.round((state.correct / state.total) * 100) : 0;
+  document.getElementById('accuracyPct').textContent = pct + '%';
+  const progress = Math.round((state.sessionProgress / state.sessionGoal) * 100);
+  document.getElementById('progressFill').style.width = progress + '%';
+  document.getElementById('progressText').textContent = `${state.sessionProgress} / ${state.sessionGoal}`;
+
+  // Streak badge
+  const sb = document.getElementById('streakBadge');
+  if (state.streak >= 3) {
+    sb.style.display = 'inline-flex';
+    document.getElementById('streakNum').textContent = state.streak;
+  } else {
+    sb.style.display = 'none';
+  }
+}
+
+// ===================== MASCOT =====================
+const CORRECT_MSGS = [
+  '¡Increíble! ¡Lo lograste! 🌟',
+  '¡Fantástico! ¡Sigues brillando! ✨',
+  '¡Eres una matemática estrella! ⭐',
+  '¡Perfecto! ¡Qué inteligente eres! 🦋',
+  '¡Wow! ¡Eso estuvo genial! 🎉',
+];
+
+const WRONG_MSGS = [
+  '¡No te preocupes! Los errores nos enseñan. 💪',
+  '¡Inténtalo de nuevo, tú puedes! 🌸',
+  '¡Casi! Repasemos juntas este ejercicio. 📚',
+  '¡Ánimo! Cada error es un paso hacia el éxito. 🌈',
+];
+
+function updateMascot(correct) {
+  const msgs = correct ? CORRECT_MSGS : WRONG_MSGS;
+  const msg = msgs[Math.floor(Math.random() * msgs.length)];
+  let extra = '';
+  if (state.streak >= 5) extra = ` ¡Racha de ${state.streak}! 🔥`;
+  if (state.streak >= 10) extra = ` ¡RACHA INCREÍBLE DE ${state.streak}! ⚡🔥`;
+  document.getElementById('mascotMsg').textContent = msg + extra;
+}
+
+// ===================== ADAPTIVE DIFFICULTY =====================
+function adaptDifficulty() {
+  const recent = state.total;
+  const pct = state.total > 0 ? state.correct / state.total : 0;
+  if (recent < 5) return;
+
+  const CIFRA_ORDER = ['1x1', '2x1', '2x2', '3x1', '3x2', '3x3'];
+  const idx = CIFRA_ORDER.indexOf(state.cifra);
+
+  if (pct >= 0.85 && idx < CIFRA_ORDER.length - 1) {
+    // Suggest upgrade (silent for now)
+    updateLevelChip();
+  } else if (pct < 0.5 && idx > 0 && recent > 10) {
+    updateLevelChip();
+  }
+}
+
+function updateLevelChip() {
+  const chip = document.getElementById('levelChip');
+  const labels = {
+    '1x1': '🌱 Principiante (1 cifra)',
+    '2x1': '🌿 Intermedio (2×1 cifras)',
+    '2x2': '🌟 Intermedio (2×2 cifras)',
+    '3x1': '🔥 Avanzado (3×1 cifras)',
+    '3x2': '⚡ Avanzado (3×2 cifras)',
+    '3x3': '👑 Experta (3×3 cifras)',
+  };
+  chip.textContent = labels[state.cifra] || '🌱 Principiante';
+}
+
+// ===================== TABLE SELECTOR =====================
+function renderTableGrid() {
+  const grid = document.getElementById('tableGrid');
+  grid.innerHTML = '';
+  for (let i = 1; i <= 12; i++) {
+    const acc = tableAccuracy(i);
+    const total = state.tableStats[i]?.total || 0;
+    let dotColor = 'var(--gray-400)';
+    if (total > 0) {
+      if (acc >= 80) dotColor = '#66BB6A';
+      else if (acc >= 50) dotColor = '#FFB74D';
+      else dotColor = '#EF5350';
+    }
+
+    const btn = document.createElement('button');
+    btn.className = 'table-btn' + (state.focusTable === i ? ' selected' : '');
+    btn.innerHTML = `<span style="font-size:18px;">${i}</span><span class="mastery-dot" style="background:${dotColor}"></span>`;
+    btn.onclick = () => selectTable(i);
+    grid.appendChild(btn);
+  }
+}
+
+function tableAccuracy(t) {
+  const ts = state.tableStats[t];
+  if (!ts || ts.total === 0) return 0;
+  return Math.round((ts.correct / ts.total) * 100);
+}
+
+function selectTable(t) {
+  state.focusTable = state.focusTable === t ? null : t;
+  renderTableGrid();
+
+  const info = document.getElementById('selectedTableInfo');
+  const tableDisp = document.getElementById('tableDisplay');
+
+  if (state.focusTable) {
+    info.style.display = 'flex';
+    const acc = tableAccuracy(t);
+    const ts = state.tableStats[t] || {};
+    document.getElementById('selectedTableText').textContent =
+      `Tabla del ${t} seleccionada. Aciertos: ${ts.correct || 0} | Fallos: ${ts.wrong || 0} | Dominio: ${acc}%`;
+
+    // Show table
+    tableDisp.style.display = 'block';
+    document.getElementById('tableTitle').textContent = `Tabla del ${t}`;
+    let html = '';
+    for (let i = 1; i <= 12; i++) {
+      html += `<div style="padding:6px 0; font-size:15px; font-weight:600; color:var(--text-dark);">${t} × ${i} = <span style="color:var(--lilac-dark);">${t*i}</span></div>`;
+    }
+    document.getElementById('tableContent').innerHTML = html;
+  } else {
+    info.style.display = 'none';
+    tableDisp.style.display = 'none';
+  }
+}
+
+// ===================== CIFRAS CONFIG =====================
+function setCifra(btn, cifra) {
+  document.querySelectorAll('.cifra-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state.cifra = cifra;
+  updateLevelChip();
+}
+
+function toggleTimer() {
+  const on = document.getElementById('timerToggle').checked;
+  const thumb = document.getElementById('timerToggleThumb');
+  const track = document.getElementById('timerToggleTrack');
+  const label = document.getElementById('timerToggleLabel');
+  thumb.style.transform = on ? 'translateX(24px)' : 'translateX(0)';
+  track.style.background = on ? 'linear-gradient(135deg,var(--lilac),var(--pink))' : 'var(--gray-400)';
+  label.textContent = on ? 'Temporizador activado ⏱️' : 'Temporizador desactivado 😌';
+  const ring = document.getElementById('timerRing');
+  if (ring) ring.style.display = on ? 'block' : 'none';
+  clearInterval(state.timerInterval);
+  if (on) startTimer();
+}
+
+function updateVertical() {
+  state.vertical = document.getElementById('verticalMode').checked;
+}
+
+// ===================== CONFETTI =====================
+function launchConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#F48FB1', '#CE93D8', '#81D4FA', '#FFF176', '#A5D6A7', '#FFB74D'];
+  for (let i = 0; i < 40; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.top = '-10px';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = (Math.random() * 0.5) + 's';
+    piece.style.animationDuration = (1.5 + Math.random()) + 's';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.width = piece.style.height = (6 + Math.random() * 8) + 'px';
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), 2500);
+  }
+  playSound('correct');
+}
+
+// ===================== SOUND =====================
+let audioCtx = null;
+
+function getAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playSound(type) {
+  if (!state.soundOn) return;
+  try {
+    const ctx = getAudio();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === 'correct') {
+      osc.frequency.setValueAtTime(523, ctx.currentTime);
+      osc.frequency.setValueAtTime(659, ctx.currentTime + 0.1);
+      osc.frequency.setValueAtTime(784, ctx.currentTime + 0.2);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.4);
+    } else {
+      osc.frequency.setValueAtTime(200, ctx.currentTime);
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.3);
+    }
+  } catch(e) {}
+}
+
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  document.getElementById('soundBtn').textContent = state.soundOn ? '🔊' : '🔇';
+}
+
+// ===================== DARK MODE =====================
+function toggleDark() {
+  state.darkMode = !state.darkMode;
+  document.body.classList.toggle('dark-mode', state.darkMode);
+}
+
+// ===================== BADGES =====================
+function checkBadges() {
+  BADGES.forEach(b => {
+    if (!state[`badge_${b.id}`] && b.check(state)) {
+      state[`badge_${b.id}`] = true;
+      showBadgeToast(b);
+    }
+  });
+  renderBadges();
+}
+
+function showBadgeToast(badge) {
+  const toast = document.createElement('div');
+  toast.style.cssText = `
+    position:fixed; bottom:80px; left:50%; transform:translateX(-50%);
+    background: linear-gradient(135deg, #FFF9C4, #FFF3E0);
+    border:2px solid #FFD54F; border-radius:20px; padding:12px 20px;
+    font-size:15px; font-weight:700; z-index:300; box-shadow:var(--shadow);
+    animation: bounceIn 0.4s;
+  `;
+  toast.innerHTML = `🏅 ¡Nueva insignia! ${badge.emoji} ${badge.name}`;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+  launchConfetti();
+}
+
+function renderBadges() {
+  const grid = document.getElementById('badgesGrid');
+  if (!grid) return;
+  grid.innerHTML = BADGES.map(b => {
+    const earned = !!state[`badge_${b.id}`];
+    return `<div class="badge-item ${earned ? 'earned' : 'locked'}">
+      <span class="badge-emoji">${b.emoji}</span>
+      <div class="badge-name">${b.name}</div>
+      <div class="badge-desc">${b.desc}</div>
+      ${earned ? '<div style="margin-top:4px;font-size:11px;color:#388E3C;font-weight:700;">✅ Ganada</div>' : '<div style="margin-top:4px;font-size:11px;color:var(--gray-600);">🔒 Bloqueada</div>'}
+    </div>`;
+  }).join('');
+}
+
+// ===================== STATS SECTION =====================
+function updateStatsSection() {
+  document.getElementById('statTotal').textContent = state.globalStats.total || 0;
+  document.getElementById('statStars').textContent = state.globalStats.stars || 0;
+  document.getElementById('statBest').textContent = (state.maxStreak || 0);
+  const gPct = state.globalStats.total > 0 ? Math.round((state.globalStats.correct / state.globalStats.total) * 100) : 0;
+  document.getElementById('statGlobal').textContent = gPct + '%';
+
+  const tbody = document.getElementById('statsBody');
+  tbody.innerHTML = '';
+  for (let i = 1; i <= 12; i++) {
+    const ts = state.tableStats[i] || { correct: 0, wrong: 0, total: 0 };
+    const acc = tableAccuracy(i);
+    let status = '⚪ Sin datos';
+    let barColor = 'var(--gray-400)';
+    if (ts.total > 0) {
+      if (acc >= 80) { status = '🟢 Dominada'; barColor = '#66BB6A'; }
+      else if (acc >= 50) { status = '🟡 Aprendiendo'; barColor = '#FFB74D'; }
+      else { status = '🔴 Practica más'; barColor = '#EF5350'; }
+    }
+    tbody.innerHTML += `<tr>
+      <td style="font-weight:700;">Tabla ${i}</td>
+      <td>${ts.correct || 0}</td>
+      <td>${ts.wrong || 0}</td>
+      <td>
+        <div class="mastery-bar-wrap">
+          <div class="mastery-bar" style="width:${acc}%; background:${barColor};"></div>
+        </div>
+        <span style="font-size:11px; color:var(--gray-600);">${acc}%</span>
+      </td>
+      <td>${status}</td>
+    </tr>`;
+  }
+}
+
+// ===================== CHALLENGE MODE =====================
+function startChallenge() {
+  state.challengeScore = 0;
+  document.getElementById('challengeStart').style.display = 'none';
+  document.getElementById('challengeActive').style.display = 'block';
+  document.getElementById('challengeResult').style.display = 'none';
+  document.getElementById('challengeScore').textContent = '0';
+  generateChallengeQ();
+
+  let timeLeft = 60;
+  document.getElementById('challengeCountdown').textContent = timeLeft;
+  document.getElementById('challengeCountdown').className = 'challenge-timer';
+
+  state.challengeInterval = setInterval(() => {
+    timeLeft--;
+    document.getElementById('challengeCountdown').textContent = timeLeft;
+    if (timeLeft <= 10) document.getElementById('challengeCountdown').className = 'challenge-timer urgent';
+    if (timeLeft <= 0) {
+      clearInterval(state.challengeInterval);
+      endChallenge();
+    }
+  }, 1000);
+}
+
+function generateChallengeQ() {
+  const a = randInt(1, 12);
+  const b = randInt(1, 12);
+  state.currentQ = { a, b, answer: a * b, question: `${a} × ${b}` };
+  document.getElementById('challengeOp').textContent = `${a} × ${b} = ?`;
+  document.getElementById('challengeInput').value = '';
+  document.getElementById('challengeInput').focus();
+  document.getElementById('challengeFeedback').textContent = '';
+}
+
+function checkChallenge() {
+  const val = parseInt(document.getElementById('challengeInput').value);
+  if (isNaN(val)) return;
+  if (val === state.currentQ.answer) {
+    state.challengeScore++;
+    document.getElementById('challengeScore').textContent = state.challengeScore;
+    document.getElementById('challengeFeedback').textContent = '✅';
+    document.getElementById('challengeFeedback').className = 'feedback correct';
+    generateChallengeQ();
+  } else {
+    document.getElementById('challengeFeedback').textContent = '❌';
+    document.getElementById('challengeFeedback').className = 'feedback wrong';
+    document.getElementById('challengeInput').value = '';
+    document.getElementById('challengeInput').focus();
+  }
+}
+
+function handleChallengeKey(e) {
+  if (e.key === 'Enter') checkChallenge();
+}
+
+function endChallenge() {
+  clearInterval(state.challengeInterval);
+  document.getElementById('challengeActive').style.display = 'none';
+  document.getElementById('challengeResult').style.display = 'block';
+  document.getElementById('challengeFinalScore').textContent = state.challengeScore;
+  if (state.challengeScore > (state.globalStats.bestChallenge || 0)) {
+    state.globalStats.bestChallenge = state.challengeScore;
+    saveState();
+  }
+  checkBadges();
+  if (state.challengeScore >= 10) launchConfetti();
+}
+
+function resetChallenge() {
+  document.getElementById('challengeStart').style.display = 'block';
+  document.getElementById('challengeActive').style.display = 'none';
+  document.getElementById('challengeResult').style.display = 'none';
+  document.getElementById('challengeTimerDisplay').textContent = '60';
+}
+
+// ===================== MODE & DIFFICULTY =====================
+function setMode(mode) {
+  state.mode = mode;
+  document.getElementById('btnMult').classList.toggle('active', mode === 'mult');
+  document.getElementById('btnDiv').classList.toggle('active', mode === 'div');
+  generateQuestion();
+}
+
+function setDiff(diff) {
+  state.difficulty = diff;
+  ['easy','medium','hard'].forEach(d => {
+    document.getElementById('diff' + d.charAt(0).toUpperCase() + d.slice(1)).classList.toggle('active', d === diff);
+  });
+  if (!['2x2','3x1','3x2','3x3'].includes(state.cifra)) {
+    state.cifra = getDiffRange();
+    document.querySelectorAll('.cifra-btn').forEach(b => {
+      b.classList.toggle('selected', b.dataset.cifra === state.cifra);
+    });
+  }
+  generateQuestion();
+}
+
+// ===================== NEXT / SESSION =====================
+function nextQuestion() {
+  generateQuestion();
+}
+
+function endSession() {
+  clearInterval(state.timerInterval);
+  const elapsed = Math.round((Date.now() - state.sessionStart) / 1000);
+  const pct = state.total > 0 ? Math.round((state.correct / state.total) * 100) : 0;
+
+  document.getElementById('finalPct').textContent = pct + '%';
+  document.getElementById('finalCorrect').textContent = state.correct;
+  document.getElementById('finalWrong').textContent = state.wrong;
+  document.getElementById('finalStars').textContent = state.stars;
+  document.getElementById('finalTime').textContent = elapsed + 's';
+
+  // Message
+  let msg;
+  if (pct >= 90) msg = '¡Eres una campeona de las matemáticas! 🏆';
+  else if (pct >= 70) msg = '¡Muy buen trabajo! Sigue practicando. 🌟';
+  else if (pct >= 50) msg = '¡Vas mejorando! Practica las tablas más difíciles. 💪';
+  else msg = '¡No te rindas! Cada práctica te hace más fuerte. 🦋';
+
+  document.getElementById('finalMsg').textContent = pct + '% de aciertos';
+  document.getElementById('finalMascotText').textContent = msg;
+
+  // Badges won this session
+  const earned = BADGES.filter(b => state[`badge_${b.id}`]);
+  document.getElementById('finalBadgesWon').innerHTML = earned.length > 0
+    ? `<div style="font-size:13px;font-weight:700;margin-bottom:8px;">🏅 Insignias ganadas:</div>` +
+      earned.map(b => `<span style="margin:4px;display:inline-block;">${b.emoji} ${b.name}</span>`).join('')
+    : '';
+
+  document.getElementById('finalModal').style.display = 'flex';
+  launchConfetti();
+}
+
+function closeFinal() {
+  document.getElementById('finalModal').style.display = 'none';
+  state.correct = 0; state.wrong = 0; state.total = 0;
+  state.streak = 0; state.sessionProgress = 0;
+  state.sessionStart = Date.now();
+  updateStatsBar();
+  generateQuestion();
+}
+
+// ===================== BOOT =====================
+init();
+</script>
+</body>
+</html>
